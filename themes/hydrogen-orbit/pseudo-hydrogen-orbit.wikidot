@@ -428,6 +428,11 @@ div#top-bar {
     overflow: visible;
 }
 
+#top-bar div.top-bar > ul > li > ul:not(:has(ul)) {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
 #top-bar div.top-bar ul li ul li ul {
     max-height: 70vh;
     overflow-y: auto;
@@ -689,6 +694,7 @@ select:focus-visible {
 
 blockquote,
 div.blockquote {
+    display: flow-root;
     margin: 1.25rem 0;
     padding: 0.85rem 1.2rem;
     background-color: var(--ho-surface);
@@ -1139,6 +1145,7 @@ div.page-rate-widget-box span.cancel a:hover {
 }
 
 .ho-spectrum {
+    display: flow-root;
     position: relative;
     margin: 1.35rem 0;
     padding: 1rem 1.25rem;
@@ -1182,6 +1189,7 @@ div.page-rate-widget-box span.cancel a:hover {
 }
 
 .ho-dossier {
+    display: flow-root;
     position: relative;
     margin: 1.35rem 0;
     padding: 1.35rem 1.5rem;
@@ -1303,8 +1311,18 @@ div.page-rate-widget-box span.cancel a:hover {
 
 #action-area > h1 {
     margin: 0 0 0.9rem;
+    padding-right: 4.5rem;
     font-size: 1.25rem;
     color: var(--ho-ink);
+}
+
+#wd-editor-toolbar-panel,
+#np-editor-panel {
+    background-color: #eef2f8;
+    border: 1px solid var(--ho-line);
+    border-radius: var(--ho-radius-sm);
+    padding: 0.4rem 0.55rem;
+    margin: 0.5rem 0;
 }
 
 #edit-page-title,
@@ -1340,7 +1358,33 @@ div#license-area a {
     color: var(--ho-accent);
 }
 
+#odialog-shader,
+#odialog-shader-iframe {
+    z-index: 990 !important;
+}
+
+#odialog-container {
+    z-index: 1000 !important;
+}
+
+#odialog-container:not([style*="none"]) {
+    position: fixed !important;
+    inset: 0;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
 .owindow {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: min(38rem, 92vw) !important;
+    max-width: 92vw !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
     background-color: var(--ho-paper) !important;
     color: var(--ho-ink) !important;
     border: 1px solid var(--ho-line-strong) !important;
@@ -1352,6 +1396,21 @@ div#license-area a {
     background-color: var(--ho-surface) !important;
     color: var(--ho-ink) !important;
     border-bottom: 1px solid var(--ho-line);
+    cursor: default;
+}
+
+.owindow .content.modal-body,
+.owindow .button-bar.modal-footer {
+    background-color: transparent !important;
+    color: var(--ho-ink) !important;
+}
+
+.owindow table.table td,
+.owindow table.table th,
+.owindow table.table td.active {
+    background-color: var(--ho-surface) !important;
+    color: var(--ho-ink) !important;
+    border-color: var(--ho-line) !important;
 }
 
 body[class="wait"] #odialog-shader-iframe,
@@ -1360,7 +1419,8 @@ body[class="wait"] #odialog-shader {
     opacity: 0.25 !important;
 }
 
-body[class="wait"] #odialog-container {
+body[class="wait"] #odialog-container,
+body[class="wait"] #odialog-container * {
     position: fixed !important;
     pointer-events: none !important;
 }
@@ -1447,6 +1507,11 @@ body[class="wait"] #odialog-container {
         margin: 0.15rem 0 0.35rem;
     }
 
+    #account-options {
+        left: 0;
+        right: auto;
+    }
+
     div#top-bar {
         order: 5;
         position: static;
@@ -1462,6 +1527,7 @@ body[class="wait"] #odialog-container {
     }
 
     #top-bar div.mobile-top-bar {
+        position: relative;
         display: flex;
         align-items: center;
         flex-wrap: wrap;
@@ -1500,7 +1566,7 @@ body[class="wait"] #odialog-container {
     }
 
     #top-bar div.mobile-top-bar > ul > li {
-        position: relative;
+        position: static;
     }
 
     #top-bar div.mobile-top-bar > ul > li > a {
@@ -1518,8 +1584,11 @@ body[class="wait"] #odialog-container {
         position: absolute;
         top: 100%;
         left: 0;
-        min-width: 11.5rem;
-        max-height: 60vh;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        max-height: 55vh;
         overflow-y: auto;
         padding: 0.35rem 0;
         background-color: var(--ho-paper);
@@ -1528,6 +1597,14 @@ body[class="wait"] #odialog-container {
         border-radius: var(--ho-radius-md);
         box-shadow: var(--ho-shadow-md);
         z-index: 85;
+    }
+
+    #top-bar div.mobile-top-bar ul li ul li ul {
+        position: static;
+        box-shadow: none;
+        border: none;
+        padding-left: 1rem;
+        max-height: none;
     }
 
     #top-bar div.mobile-top-bar ul li:is(:hover, :focus-within, .sfhover) > ul {
@@ -1539,6 +1616,13 @@ body[class="wait"] #odialog-container {
         padding: 0.4rem 0.75rem;
         color: var(--ho-ink);
         text-decoration: none;
+    }
+
+    div.hovertip {
+        left: 6vw !important;
+        right: 6vw !important;
+        width: auto !important;
+        max-width: 88vw !important;
     }
 
     .scp-image-block.block-right,

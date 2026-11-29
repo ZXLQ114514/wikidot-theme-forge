@@ -85,12 +85,14 @@ body#html-body
   - `#history-subarea` (use `#history-subarea:not([style*="none"])`)
   - `#file-options-template`, `#rename-option-delete`, `#edit-meta-newtag`, `#preview-message`
 - **Action-Area Form Safety**: Keep `<table>` DOM intact when converting `table.form` to grid/flex (style `tbody`/`tr` as `contents` or `grid`, never strip semantics); ensure `a.action-area-close` doesn't overlap `#action-area > h1`; set `#edit-page-textarea { width: 100% !important; min-height: 22rem; }` (overriding inline `width: 95%`); keep `.wd-editor-toolbar-panel li.hseparator` compact and reset `.wd-editor-toolbar-panel ul li a { background-image: none; }` only if replacing icons!
-- **Modals (`#odialog-container`, `.owindow`)**: When centering `#odialog-container` with `display: flex`, set `.owindow { left: 0 !important; top: 0 !important; width: auto !important; max-width: min(40rem, 90vw); max-height: 90vh; overflow: auto; }`, and set `cursor: default;` on `.owindow .title.modal-header` + `background-color: transparent;` on `.modal-footer`.
+- **Modals (`#odialog-container`, `.owindow`)**: Wikidot defaults `#odialog-container { z-index: 50; }` and `#odialog-shader { z-index: 40; }`! If your header/top-bar/login-status/mobile-sidebar has `z-index >= 40`, you MUST raise `#odialog-shader, #odialog-shader-iframe { z-index: 990 !important; }` and `#odialog-container { z-index: 1000 !important; }`. When centering via Flex, ONLY match `#odialog-container:not([style*="none"])` (so closed state `display: none;` stays hidden), clamp `.owindow { width: min(38rem, 92vw) !important; max-height: 88vh !important; overflow-y: auto !important; left: auto !important; top: auto !important; }`, set `cursor: default;` on `.owindow .title.modal-header`, `background-color: transparent !important;` on `.modal-footer`, and explicitly style `.owindow table.table td.active` (Bootstrap's `.active` light gray breaks dark mode User Info modals!).
+- **Dark-Mode Toolbar & Mobile Menus**: Keep `#wd-editor-toolbar-panel, #np-editor-panel` on a light pill surface (since Wikidot's stock editor sprite icons are dark `#333` PNGs). On `<= 768px` mobile, align `#account-options { left: 0; right: auto; }` when `#login-status` is left-aligned, and make `.mobile-top-bar ul li ul` full-width (`position: static` on `> ul > li`, `left: 0; right: 0; width: 100%`) so right-edge menu items never clip off-screen.
 - **Anti-Saving-Page Safeguard** (keep page text selectable if Wikidot hangs on "Saving Page…"):
   ```css
   body[class="wait"] #odialog-shader-iframe,
   body[class="wait"] #odialog-shader { pointer-events: none !important; opacity: 0.25 !important; }
-  body[class="wait"] #odialog-container { position: fixed !important; pointer-events: none !important; }
+  body[class="wait"] #odialog-container,
+  body[class="wait"] #odialog-container * { position: fixed !important; pointer-events: none !important; }
   ```
 
 ## 4. Interwiki (`<iframe>`) Styling
