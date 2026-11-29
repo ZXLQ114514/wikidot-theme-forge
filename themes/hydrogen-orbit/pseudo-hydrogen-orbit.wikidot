@@ -268,7 +268,7 @@ div#header h2 span::before {
     margin-top: 1.2rem;
     font-size: 0.84rem;
     color: var(--ho-header-sub);
-    z-index: 65;
+    z-index: 120;
     display: flex;
     align-items: center;
     gap: 0.35rem;
@@ -281,7 +281,8 @@ div#header h2 span::before {
 }
 
 #login-status a,
-#login-status span {
+#login-status span,
+#login-status > *:not(#account-options) {
     color: var(--ho-header-ink);
     text-decoration: none;
 }
@@ -327,7 +328,7 @@ div#header h2 span::before {
     border: 1px solid var(--ho-line);
     border-radius: var(--ho-radius-md);
     box-shadow: var(--ho-shadow-md);
-    z-index: 90;
+    z-index: 130;
 }
 
 #account-options ul {
@@ -955,6 +956,12 @@ img.image {
 .scp-image-caption p,
 .image-caption p {
     margin: 0;
+}
+
+.math-equation {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 .footnotes-footer {

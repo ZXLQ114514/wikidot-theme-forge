@@ -240,7 +240,22 @@ def audit(css: str, wikidot_src: str | None = None) -> tuple[list[str], list[str
                 if re.search(r"display\s*:\s*(block|grid|flex)\s*!important", body, re.I):
                     errors.append(f"Selector '{sel.strip()}' forces display on JS-controlled {jsid}; use :not([style*=\"none\"]) or style children only.")
 
-    # 3. Root font size check
+    # 3. Stacking context check: #login-status must outrank #top-bar so #account-options isn't clipped by #top-bar
+    login_z, topbar_z = None, None
+    for block in re.finditer(r"([^{}@]+)\{([^{}]*)\}", clean):
+        sel, body = block.group(1), block.group(2)
+        zm = re.search(r"z-index\s*:\s*(-?\d+)", body)
+        if not zm:
+            continue
+        z = int(zm.group(1))
+        if re.search(r"#login-status\b", sel) and "#account-options" not in sel:
+            login_z = z
+        if re.search(r"(?:div)?#top-bar\b", sel) and "ul" not in sel:
+            topbar_z = z
+    if login_z is not None and topbar_z is not None and login_z <= topbar_z:
+        errors.append(f"#login-status z-index ({login_z}) must be strictly greater than #top-bar z-index ({topbar_z}), otherwise #top-bar overlaps the #account-options dropdown.")
+
+    # 4. Root font size check
     for m in re.finditer(r"(?:^|[}\s])(?:html|:root)\s*\{([^}]*)\}", clean):
         fm = re.search(r"font-size\s*:\s*([0-9.]+)px", m.group(1))
         if fm and float(fm.group(1)) < 14.0:

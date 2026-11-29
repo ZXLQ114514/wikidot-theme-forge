@@ -289,7 +289,7 @@ div#header h2 span::before {
     gap: 0.35rem;
     font-size: 0.84rem;
     color: var(--c74-header-sub);
-    z-index: 65;
+    z-index: 120;
 }
 
 #login-status .printuser img.small {
@@ -337,7 +337,7 @@ div#header h2 span::before {
     border: 1px solid var(--c74-line);
     border-radius: var(--c74-radius-md);
     box-shadow: var(--c74-shadow-md);
-    z-index: 90;
+    z-index: 130;
 }
 
 #account-options ul {
