@@ -414,7 +414,9 @@ div#top-bar {
     position: absolute;
     top: 100%;
     left: 0;
+    width: max-content;
     min-width: 12.5rem;
+    max-width: min(24rem, 90vw);
     padding: 0.35rem 0;
     background-color: var(--c74-paper);
     color: var(--c74-ink);
@@ -428,11 +430,16 @@ div#top-bar {
 #top-bar div.top-bar > ul > li > ul:not(:has(ul)) {
     max-height: 70vh;
     overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
 }
 
 #top-bar div.top-bar ul li ul li ul {
     max-height: 70vh;
     overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
     top: -0.35rem;
     left: 100%;
     border-radius: var(--c74-radius-md);
@@ -447,7 +454,8 @@ div#top-bar {
 #top-bar div.top-bar ul li ul li a,
 #top-bar div.top-bar ul li ul li a.newpage {
     display: block;
-    padding: 0.38rem 0.9rem;
+    width: auto;
+    padding: 0.38rem 0.95rem;
     color: var(--c74-ink);
     background: transparent;
     font-weight: 400;
@@ -1646,6 +1654,8 @@ body[class="wait"] #odialog-container * {
         box-sizing: border-box;
         max-height: 55vh;
         overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
         padding: 0.35rem 0;
         background-color: var(--c74-paper);
         color: var(--c74-ink);

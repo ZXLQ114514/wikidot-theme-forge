@@ -77,6 +77,7 @@ body#html-body
    - **Hide Underscore Tags**: `.page-tags a[href^='/system:page-tags/tag/_'] { display: none; }`.
    - **Float Clear**: After floating `.scp-image-block`, authors use `~~~~`; in CSS ensure container overflow/margins behave cleanly and disable float on narrow mobile (`< 600px`) so text isn't crushed into a 2-char column!
    - **MathJax & Mobile Overflow**: Give `.math-equation { max-width: 100%; overflow-x: auto; overflow-y: hidden; }` so long LaTeX equations scroll locally instead of widening mobile viewports. Also target `#login-status > *:not(#account-options)` for header ink so unread PM counters `(1)` stay readable on dark headers.
+   - **Desktop Top-Bar Dropdown Sizing**: Wikidot `base/css/style.css` hardcodes `width: 10em` on `#top-bar ul li ul li a`! Always override `li ul li a` with `width: auto; white-space: nowrap;` and give `#top-bar div.top-bar ul li ul` `width: max-content; min-width: 12.5rem; max-width: min(24rem, 90vw);` so long CN series labels (e.g., `CN系列 V (CN-4000 - CN-4999)`) render on one clean line without truncation, while pairing `overflow-y: auto` (only on `:not(:has(ul))` or leaf `ul li ul li ul` so 3rd-level flyouts aren't clipped) with `overflow-x: hidden; scrollbar-width: thin; scrollbar-gutter: stable;` so Windows' vertical scrollbar never triggers a horizontal scrollbar!
    - **SSL Warning Banner**: `div#extrac-div-3 + div[style*="color: #A00"]` (note Wikidot's typo `extrac-div-3`).
 
 ## 3. Action-Area, Modals & JS Safety Rules

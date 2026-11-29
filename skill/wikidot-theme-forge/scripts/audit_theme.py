@@ -294,6 +294,11 @@ def audit(css: str, wikidot_src: str | None = None) -> tuple[list[str], list[str
         warns.append("Missing @media (prefers-reduced-motion: reduce) accessibility fallback.")
     if "@media" not in clean:
         warns.append("No @media responsive rules detected; verify mobile viewport (<768px) layout.")
+    for block in re.finditer(r"([^{}@]+)\{([^{}]*)\}", clean):
+        sel, body = block.group(1), block.group(2)
+        if "#top-bar" in sel and "ul" in sel and "overflow-y" in body and "auto" in body:
+            if "overflow-x" not in body:
+                warns.append(f"Top-bar dropdown '{sel.strip()[:60]}' sets overflow-y: auto without overflow-x: hidden (may spawn horizontal scrollbar on Windows).")
 
     # 5. Pairwise rule-level contrast audit (background/background-color paired with color inside same rule)
     checked_pairs = 0
