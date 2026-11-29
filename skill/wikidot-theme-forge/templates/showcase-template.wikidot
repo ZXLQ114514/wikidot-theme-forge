@@ -1,0 +1,131 @@
+[!-- Optional: include comp:clear if targeting OZone / non-default base, or remove if base is already compatible --]
+[[include comp:clear]]
+
+[!-- Optional toggleable theme preset switches: pass |dark=* or |compact=* on include --]
+[[module CSS]]
+/* === 1. THEME CSS GOES HERE (active whenever included) === */
+[[/module]]
+
+[!-- Optional Preset Switch Example (|compact=*)
+[[module CSS]]
+/* {$compact}/
+:root { --max-content-width: 38rem; }
+/{$compact} */
+[[/module]]
+--]
+
+[[iftags +版式]]
+[[module Rate]]
+
++ 使用方法 / Usage
+
+在页面顶部添加以下语法即可启用本版式（如在 OZone / 其它站点跨站引用，请补全站点前缀）：
+
+[[div class="code"]]
+@@[[include :SITENAME:CATEGORY:PAGENAME]]@@
+[[/div]]
+
+[!-- 可选：若面向 SCP-CN 且支持跨维基模块 --]
+[!--
+[[include :scp-wiki-cn:component:interwiki-style
+| priority=1
+| type=sidebar
+| theme=https://SITENAME.wikidot.com/CATEGORY:PAGENAME/code/1
+]]
+--]
+
+-----
+
++ 版式要素与压力测试 / Element Showcase
+
+[[div class="scp-image-block block-right" style="width:220px;"]]
+[[image https://sigma9.scpwikicn.com/cn/img/logo.png style="width:220px;" link=#]]
+[[div class="scp-image-caption" style="width:220px;"]]
+标准右浮动插图块 / Standard Image Block
+[[/div]]
+[[/div]]
+
+这是一段中英文混排正文压力测试：**加粗**、//斜体//、__下划线__、--删除线--、{{等宽 tt 文本}}，以及[https://example.com 外部链接]、[[[nonexistent-page-demo|未创建页面链接（.newpage）]]]与脚注引用[[footnote]]这是一条 Wikidot 脚注（{{.hovertip}}），用于检查悬浮定位、边框、字体对比度与移动端可读性。[[/footnote]]。
+
+正文每行长度控制在约 35–50 个汉字，确保长文阅读舒适；同时测试长 URL 换行：https://example.com/very/long/path/that/should/wrap/cleanly/on/narrow/mobile/screens/without/horizontal/overflow
+
+~~~~
+
++ 一级标题 Heading 1
+++ 二级标题 Heading 2
++++ 三级标题 Heading 3
+++++ 四级标题 Heading 4
++++++ 五级标题 Heading 5
+++++++ 六级标题 Heading 6
+
+-----
+
+> 这是一个原生引用块（{{blockquote}}），包含多段落与分割线测试。
+>
+> -----
+>
+>> 嵌套引用块（Nested {{blockquote}}），用于验证层级边界与背景对比度。
+
+[[div class="blockquote"]]
+这是一个 {{div.blockquote}} 容器，应与原生 {{>}} 引用块保持完全一致的视觉风格。
+[[/div]]
+
+[[note]]
+这是一条 {{@@[[note]]@@}} 便签块（{{div.wiki-note}}），用于补充说明或旁注。
+[[/note]]
+
+[[collapsible show="+ 展开折叠块 / Collapsible" hide="- 收起折叠块 / Collapse"]]
+折叠块展开后的内容区域、列表与排版测试：
+* 无序列表第一项
+ * 嵌套无序列表
+# 有序列表第一项（验证 {{list-style-type: decimal}} 未被清除）
+# 有序列表第二项
+ # 嵌套有序列表
+[[/collapsible]]
+
+[[tabview]]
+[[tab 概览 Tab 1]]
+这是第一页选项卡内容，用来检验 {{.yui-navset}} 的 Flex 换行与 {{sprite.png}} 清除效果。
+[[/tab]]
+[[tab 代码与表格 Tab 2]]
+||~ 表头列 A ||~ 表头列 B ||~ 状态 ||
+|| 单元格数据 1 || 中英文 Mixed Content || ##accent|正常## ||
+|| 单元格数据 2 || {{inline-code()}} 测试 || ##muted|归档## ||
+
+[[code type="css"]]
+/* 代码块高亮与暗色/亮色适配测试 */
+:root {
+    --example-token: #3d5cab;
+}
+.demo > .item {
+    content: "Hello Wikidot";
+}
+[[/code]]
+[[/tab]]
+[[tab 较长标题测试：Long Tab Title Wrapping Check]]
+长标题选项卡测试，确保窄屏下自动折行且不溢出容器。
+[[/tab]]
+[[tab 空选项卡]]
+[[/tab]]
+[[/tabview]]
+
+[[math]]
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+[[/math]]
+
+[[div class="footer-wikiwalk-nav"]]
+[[=]]
+<< [[[prev-page|上一篇]]] | 本页标题 | [[[next-page|下一篇]]] >>
+[[/=]]
+[[/div]]
+
+-----
+
++ 源代码 / Source Code
+
+[[collapsible show="+ 查看完整 CSS 源代码" hide="- 收起 CSS 源代码"]]
+[[code type="css"]]
+/* 在此处同步放入完整 CSS 以便 [[include]]/local--code 或查看 */
+[[/code]]
+[[/collapsible]]
+[[/iftags]]

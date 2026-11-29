@@ -1,0 +1,112 @@
+# Wikidot DOM Tree, Parser Quirks & Accessibility Checklist
+
+## 1. Full Wikidot Page DOM Skeleton
+```text
+body#html-body
+  div#skrollr-body
+    div#container-wrap-wrap
+      div#container-wrap
+        div#container
+          div#header
+            h1 > a > span (site title)
+            h2 > span     (site subtitle, if present)
+            div#top-bar   (div.top-bar / div.mobile-top-bar > ul > li > ul > li...)
+            div#login-status (span.printuser + #account-options)
+            div#search-top-box
+            div#header-extra-div-1..3 > span
+          div#content-wrap
+            div#side-bar
+              div.side-block (.newcomer, .resources, .admin, .media, .license)
+                div.heading
+                div.menu-item (img.image + a)
+              (iframe interwiki module)
+            div#main-content
+              div#action-area-top
+              div#page-title
+              div#breadcrumbs
+              div#page-content (ALL user wiki markup renders inside here!)
+              div#page-info-break
+              div#page-info
+              div.page-watch-options
+              div.page-tags
+              div#page-options-bottom.page-options-bottom
+              div#page-options-bottom-2.page-options-bottom.form-actions
+              div#action-area (editor, tags, history, files, meta, delete, etc.)
+          div#footer > div.options
+          div#license-area
+  div#extra-div-1..6 > span
+  div#odialog-container > div#owindow (.title.modal-header, .content.modal-body, .button-bar.modal-footer)
+  div#odialog-shader.odialog-shader + iframe#odialog-shader-iframe
+```
+
+## 2. Critical Wikidot Parser & CSS Gotchas
+1. **`u-` Prefix on Custom IDs (`沟槽的u-`)**:
+   - Writing `[[div id="hero"]]` or `[[span id="badge"]]` in Wikidot markup compiles to `<div id="u-hero">` and `<span id="u-badge">`!
+   - Always target `#u-hero` in CSS, OR prefer class selectors (`[[div class="hero"]]` -> `.hero`).
+2. **`[[module CSS]]` Constraints**:
+   - Empty `[[module CSS]][[/module]]` is NOT compiled into `<style>`.
+   - Wikidot does NOT run Sass/SCSS—stick to standard CSS (avoid non-standard `@custom-media` or PostCSS syntax).
+   - Avoid `[[` or `]]` inside CSS comments/strings if nested near modules; if nesting inside `[[module ListPages]]`, write `[[%%content{0}%%module CSS]]` ... `[[%%content{0}%%/module]]`, and never write capitalized `[[Module rate]]` inside `ListPages`.
+   - Single page limit: 200,000 characters total.
+3. **`[[include]]` Parameter Switch Techniques**:
+   - **CSS comment toggle (`|opt=*`)**:
+     ```wikidot
+     [[module CSS]]
+     /* {$opt}/
+     .enabled-when-opt-is-star { ... }
+     /{$opt} */
+     [[/module]]
+     ```
+   - **`iftags` toggle (`|opt=a`)**: `[[ift{$opt}gs -版式]] ... [[/ift{$opt}gs]]` (fires when `opt=a` and page lacks tag `版式`; use an unused tag like `-theme-override` if you want it active everywhere!).
+   - **Wikidot comment toggle (`|opt=--`)**: `[!-- {$opt}] ... [!{$opt} --]`.
+   - **NEVER end an `[[include]]` parameter value with `]]`**, because Wikidot mistakes `]]` for closing `[[include ...]]`! (Add a trailing space or restructure).
+   - **Avoid `|` inside parameter values** unless escaped/structured, as `|` splits arguments.
+4. **Element-Specific Overrides**:
+   - **Header & Sidebar Inline Overrides**: Wikidot `base/css/style.css` sets fixed `#header { height: 140px; }`—always declare `height: auto;` on Flex/Grid `#header` layouts, give `#header h1/h2 span::before` explicit `line-height` (`1.2–1.45`), and on mobile Flex headers assign `order: 5` to `#top-bar` because `#login-status` follows `#top-bar` in DOM order. Also use `background-color: ... !important;` on `#side-bar .side-block` because SCP-CN sidebars hardcode inline `style="background-color: #f0fff6;"` on `.newcomer`.
+   - **YUI Tabview (`[[tabview]]`)**: `.yui-navset .yui-nav .selected a` inherits Yahoo UI's `sprite.png` background AND `.yui-navset .yui-nav a em` inherits YUI top borders/padding from `tabview-min.css`! Always override `.yui-navset .yui-nav li a em { border: none !important; padding: 0 !important; background: transparent !important; }` alongside `#main-content .yui-navset .yui-nav .selected a { background-image: none !important; }` and style `.yui-nav` with `display: flex; flex-wrap: wrap;` and `.yui-navset.yui-navset-top .yui-nav li { flex-grow: 1; }`.
+   - **Blockquotes & Notes**: Style `blockquote, div.blockquote` identically (`[[div class="blockquote"]]` is needed for nested/multi-block quotes). Style `div.wiki-note, div.note` (`[[note]]` compiles to `<div class="wiki-note">`!).
+   - **Prose Escaping in `.wikidot` Theme Pages**: Wikidot inline monospace is `{{code}}`, NEVER Markdown backticks `` `code` ``. Literal Wikidot tags in explanatory text MUST be escaped with `@@[[div ...]]@@`, otherwise Wikidot opens a real `[[div]]` and corrupts the page's entire `[[div]]`/`[[/div]]` stack!
+   - **Code blocks (`[[code]]`)**: Structure is `div.code > div.hl-main > pre`. Clear extra margins/backgrounds on `.hl-main` and `pre`. In dark mode, Wikidot's `.hl-*` highlight spans have hardcoded dark ink (`#000`, `#009`, `Navy`, `Maroon`)—either apply `filter: invert(1) hue-rotate(180deg);` to `div.code` / `.hl-main` or override `.hl-*` classes explicitly!
+   - **Footnotes (`div.hovertip`)**: JS sets inline `left`/`top`/`display: block`/`background: white`/`border: 1px solid black`. Any override requires `!important`. To animate fixed/toast hovertips safely:
+     ```css
+     div.hovertip { top: initial !important; left: initial !important; position: fixed !important; display: block !important; opacity: 0; pointer-events: none; }
+     div.hovertip:is(:hover, [style*="display: block"]) { z-index: 999; opacity: 1; pointer-events: auto; }
+     ```
+   - **Ordered Lists after Normalize**: Restore `ol li { list-style-type: decimal; }`.
+   - **Hide Underscore Tags**: `.page-tags a[href^='/system:page-tags/tag/_'] { display: none; }`.
+   - **Float Clear**: After floating `.scp-image-block`, authors use `~~~~`; in CSS ensure container overflow/margins behave cleanly and disable float on narrow mobile (`< 600px`) so text isn't crushed into a 2-char column!
+   - **SSL Warning Banner**: `div#extrac-div-3 + div[style*="color: #A00"]` (note Wikidot's typo `extrac-div-3`).
+
+## 3. Action-Area, Modals & JS Safety Rules
+- **NEVER force `display: block !important`** on JS-controlled elements:
+  - `#action-area` (use `#action-area:not([style*="none"])` if using `display: grid !important`!)
+  - `#history-subarea` (use `#history-subarea:not([style*="none"])`)
+  - `#file-options-template`, `#rename-option-delete`, `#edit-meta-newtag`, `#preview-message`
+- **Action-Area Form Safety**: Keep `<table>` DOM intact when converting `table.form` to grid/flex (style `tbody`/`tr` as `contents` or `grid`, never strip semantics); ensure `a.action-area-close` doesn't overlap `#action-area > h1`; set `#edit-page-textarea { width: 100% !important; min-height: 22rem; }` (overriding inline `width: 95%`); keep `.wd-editor-toolbar-panel li.hseparator` compact and reset `.wd-editor-toolbar-panel ul li a { background-image: none; }` only if replacing icons!
+- **Modals (`#odialog-container`, `.owindow`)**: When centering `#odialog-container` with `display: flex`, set `.owindow { left: 0 !important; top: 0 !important; width: auto !important; max-width: min(40rem, 90vw); max-height: 90vh; overflow: auto; }`, and set `cursor: default;` on `.owindow .title.modal-header` + `background-color: transparent;` on `.modal-footer`.
+- **Anti-Saving-Page Safeguard** (keep page text selectable if Wikidot hangs on "Saving Page…"):
+  ```css
+  body[class="wait"] #odialog-shader-iframe,
+  body[class="wait"] #odialog-shader { pointer-events: none !important; opacity: 0.25 !important; }
+  body[class="wait"] #odialog-container { position: fixed !important; pointer-events: none !important; }
+  ```
+
+## 4. Interwiki (`<iframe>`) Styling
+The sidebar's language switcher lives in an isolated `<iframe>` (`html#interwiki > body > div.side-block > div.heading + div.menu-item`), so `[[module CSS]]` does NOT reach it. On SCP wikis, provide:
+```wikidot
+[[include :scp-wiki-cn:component:interwiki-style
+| priority=1
+| type=sidebar
+| theme=<CSS URL or page/code/N>
+]]
+```
+(Set `priority` = base theme priority + 1; Sigma-9 is `0`. Keep Interwiki rules inside a dedicated `[[code type="css"]]` block or standalone CSS file targeting `#interwiki`.)
+
+## 5. WCAG & Responsive Verification Checklist
+- **Contrast**: Body text & links (`a`, `a:visited`, `a.newpage`) vs surface `>= 4.5:1`; large headings `>= 3.0:1`; placeholders, borders & dividers clear and legible.
+- **Explicit Ink Pairing**: Every block with `background-color` explicitly defines `color`.
+- **Keyboard & Focus**: Pair every `:hover` dropdown/drawer trigger (`#top-bar li`, `#side-bar`, `hovertip`) with `:focus-within` / `:focus-visible`, and give `a:focus-visible`, buttons, and inputs an unmistakable focus ring.
+- **Equal Vote Weight**: Rate box `+` and `–` buttons share identical dimensions and neutral prominence.
+- **Mobile (`<= 768px`)**: Touch targets `>= 44px` where practical, `overflow-wrap: anywhere` on long links/filenames/code, `.wiki-content-table` / `.page-files` / `.page-history` horizontally scrollable (`overflow-x: auto`).
+- **Reduced Motion**: Wrap animations/transitions/blur fallback in `@media (prefers-reduced-motion: reduce)`.
+- **Print**: Ensure readable light paper ink & hidden fixed overlays under `@media print`.

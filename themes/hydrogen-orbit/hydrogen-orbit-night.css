@@ -1,0 +1,21 @@
+:root {
+    --ho-bg: #0b1019;
+    --ho-paper: #121926;
+    --ho-surface: #192233;
+    --ho-surface-2: #222e44;
+    --ho-line: #2b3b55;
+    --ho-line-strong: #445c82;
+    --ho-ink: #e7eef9;
+    --ho-ink-soft: #cbd7ea;
+    --ho-ink-muted: #98abc7;
+    --ho-accent: #68a8ff;
+    --ho-accent-hover: #90c0ff;
+    --ho-accent-visited: #a5b4fc;
+    --ho-cyan: #38bdf8;
+    --ho-amber: #fbbf24;
+    --ho-topbar-bg: rgba(18, 25, 38, 0.90);
+    --ho-topbar-ink: #e7eef9;
+}
+div.code .hl-main {
+    filter: invert(0.92) hue-rotate(180deg);
+}
