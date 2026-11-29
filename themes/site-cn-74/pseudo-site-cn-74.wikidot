@@ -299,6 +299,7 @@ div#header h2 span::before {
 }
 
 #login-status a,
+#login-status a:visited,
 #login-status span,
 #login-status > *:not(#account-options) {
     color: var(--c74-header-ink);

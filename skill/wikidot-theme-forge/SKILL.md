@@ -28,6 +28,7 @@ Before writing CSS, lock five decisions explicitly:
    - **Self-contained single-page (`[[module CSS]]` + optional `[[code type="css"]]`)**: zero external CSS dependency (`wdfiles.com` can fail for China Mobile users); fits comfortably under Wikidot's 200,000-char page limit.
    - **Modular / external CSS (GitHub Pages / jsDelivr + `[[module ThemePreviewer]]` or `@import`)**: ideal for large libraries or multi-site sharing; note `ThemePreviewer` omits custom CSS in Wikidot's print view unless fallback CSS is loaded.
    - **Site/category context check**: e.g., on `oxygennine.wikidot.com`, main pages default to `Peroxide` while `pseudo:` defaults to `Sigma-9`. Use `[[include comp:clear]]` (or `normalize-min.css`) before standalone / BHL / Basalt styles, or `[[include comp:sigma9]]` if building on Sigma+.
+   - **Presentation archetype (Article vs Hub/Cinematic Splash)**: For reading-first articles, use a compact header; for hub/author/showcase themes (`theme:starry` style), optionally provide a `90vh` animated hero splash in `#extrac-div-1`/`#extrac-div-2` with a sticky frosted navbar and `|normal-header=*` / `|animation-disabled=*` toggles.
 
 ### 2. Choose the Base Architecture
 
@@ -58,7 +59,7 @@ Never style only `#page-content` and `#header`. Ensure every generated theme cov
    - `.scp-image-block` / `.image-block` + `.scp-image-caption`
    - `.licensebox`, `.footer-wikiwalk-nav`, `.list-pages-box` / `.pager`, `.alt-block`
    - Hide underscore tags: `.page-tags a[href^='/system:page-tags/tag/_'] { display: none; }`
-   - Include 2–5 wish-matched **syntax-sugar block classes** (e.g. `.panel`, `.terminal`, `.stamp`, `.callout`, `span[style="color: accent"]`) documented in the theme page's usage section.
+   - Include 2–5 wish-matched **syntax-sugar block classes** (e.g. `.panel`, `.terminal`, `.stamp`, `.callout`, `span[style="color: accent"]`, plus editorial helpers like `.s-title`, `.shr`, `.s-list`, `.ruby`, `.keycap`, `.three-line` when fitting). Document them in the theme page's usage section.
 6. **Footer, Action-Area, Modals & Safeguards**:
    - `#page-options-bottom`, `#page-options-bottom-2`, `#footer`, `#license-area`
    - `#action-area`, `form#edit-page-form`, `.wd-editor-toolbar-panel` (either inherit clean base styling or style safely without `display: block !important` on JS-toggled IDs `#preview-message`, `#history-subarea`, `#file-options-template`, `#rename-option-delete`, `#edit-meta-newtag`)

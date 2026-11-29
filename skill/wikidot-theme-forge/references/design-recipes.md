@@ -57,6 +57,17 @@ Give themes signature inline & block markup without JavaScript:
 - **Styled Document Blocks** (`[[div class="callout"]]`, `[[div class="dossier"]]`, `[[div class="terminal"]]`, `[[div class="paper"]]`):
   - Ensure `> *:first-child { margin-top: 0; }` and `> *:last-child { margin-bottom: 0; }` inside custom cards so Wikidot's auto-`<p>` wrappers don't add awkward top/bottom gaps!
   - Support `.nopara p { display: contents; }` for custom flex/grid card builders.
+- **Cinematic Splash Hero (`theme:starry` Pattern via `#extrac-div-1` / `#extrac-div-2`)**:
+  - Reserve splash room on `#container { position: relative; padding-top: calc(90vh - var(--nav-h)); }` (prefer `padding-top` over `margin-top` so it works reliably under both `display: block` and `display: grid`).
+  - Place `div#extrac-div-2` (scrolling SVG/gradient starfield `@keyframes`) and `div#extrac-div-1` (center emblem + choreographed `span::before`/`span::after` `@keyframes` letter-spacing reveal) at `position: absolute; top: 0; left: 0; width: 100%; height: 90vh; overflow: hidden;` (use `100%`, NEVER `100vw`, to avoid horizontal scrollbars!).
+  - Make `div#header` `position: sticky; top: 0;` with frosted glass (`backdrop-filter: blur(8px)`) so the splash scrolls off cleanly into a slim pinned navbar. Always offer `|normal-header=*` and `|animation-disabled=*` switches plus `@media (prefers-reduced-motion: reduce)`.
+- **Editorial & Academic Display Sugar (`theme:starry` / `theme:mox` Patterns)**:
+  - **Justified Display Lockup (`.s-title` / `.s-title-line`)**: `display: block; text-align: justify; text-align-last: justify;` stretches subtitles cleanly under bold display titles (`clamp()` font sizes for mobile safety!), separated by `box-shadow: 0 -0.25rem currentColor`.
+  - **Emblem Rule Divider (`.shr`)**: `.shr p { display: flex; align-items: center; gap: 0.75rem; }` + `.shr p::before, .shr p::after { content: ""; flex: 1; height: 1px; background: currentColor; }` around a centered glyph (`★` / `✦`).
+  - **Editorial Quote Index (`.s-list`)**: `blockquote` with oversized decorative `::before` quotation mark (`font-size: 3.5rem; position: absolute; transform: translate(-2.6rem, -0.2rem);`) and luminous hover links.
+  - **Ruby / Pinyin (`span.ruby` / `span.rt`)**: `display: inline-table; vertical-align: text-bottom;` with `.rt { display: table-header-group; font-size: 0.6em; text-align: center; }`.
+  - **Tactile Keycaps (`.keycap`)**: `border: 1px solid ...; border-bottom-width: 3px; border-radius: 4px; font-family: var(--mono);`
+  - **Academic Three-Line Table (`.three-line`)**: `border-top: 2px solid; border-bottom: 2px solid;` on `table`, `border-bottom: 1px solid;` on `thead`/`th`, and `border: none;` on body cells.
 
 ## 5. Essential SCP & Wikidot Component Selectors
 Ensure seamless harmony when users include popular components:

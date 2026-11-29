@@ -92,13 +92,15 @@ body#html-body
   - Never stack mobile header elements into 4–5 tall rows or render two sidebar buttons (`.open-menu` AND `#side-bar::after`) or float a large pill over content! On `<= 768px`, use a compact 2-row `position: sticky` grid (`top: calc(-1 * banner-height)` so the banner scrolls off and only the `2.75rem` single-line top-bar stays pinned):
     1. Row 1 (`~4.2rem`): single-line clamped title/subtitle (`text-overflow: ellipsis`) + compact magnifying-glass search icon (`#search-top-box-input { display: none; }`) + compact top-right `#login-status` (hide `.login-status-create-account`, its `~ span` "或", and `a#my-account`; set `#login-status { font-size: 0; }` with `#login-status > a { font-size: 0.78rem; }` so only avatar/badge/dropdown/Sign-In show).
     2. Row 2 (`2.75rem`): hide `.open-menu { display: none !important; }` (avoids duplicate button & sites like OZone with `target="_blank"` on `href="#side-bar"`), reserve a `3.05rem` left gutter (`padding-left: 3.05rem` on `#header` and `#top-bar`) for a single fixed `38×38px` `div#side-bar::after` hamburger `≡` button at `top: 0.22rem; left: 0.45rem;`, and put `.mobile-top-bar > ul` items on **one single row** (`flex-wrap: nowrap; justify-content: space-between;`) with `.mobile-top-bar` `position: static` and `> ul > li { position: static }` so dropdown drawers span the full `100%` screen width cleanly!
-- **Anti-Saving-Page Safeguard** (keep page text selectable if Wikidot hangs on "Saving Page…", WITHOUT breaking `.owindow.owait` card layout — NEVER apply `position: fixed !important` to `#odialog-container *`!):
+- **`extrac-div-1..3` vs `extra-div-1..6`**: Both SCP-CN and OZone include `div#extrac-div-1..3 > span` **inside `#container`** (ideal for hero splash screens that scroll naturally with `#container`), whereas `div#extra-div-1..6 > span` live **outside `#container`** under `#container-wrap-wrap` (ideal for fixed ambient overlays). Always use `width: 100%` (not `100vw`) inside `#container` splash layers to avoid Windows scrollbar horizontal overflow!
+- **Delayed `Saving Page...` Diagnostic Safeguard (MOX + Non-Blocking Pattern)**: Keep `"Saving page..."` normal for the first 3.5 seconds while making the shader non-blocking, then smoothly fade the shader and reveal a helpful `:(` text-recovery note if Wikidot hangs—and NEVER apply `position: fixed !important` to `#odialog-container *`!
   ```css
   .owindow.owait, .owindow.osuccess { width: auto !important; min-width: 15rem; padding: 0.9rem 1.25rem !important; }
   .owindow.owait .content { background-color: transparent !important; text-align: center; }
   body.wait #odialog-shader-iframe,
-  body.wait #odialog-shader { pointer-events: none !important; opacity: 0.22 !important; }
+  body.wait #odialog-shader { pointer-events: none !important; animation: ho-wait-fade 0.25s forwards 3.5s; }
   body.wait #odialog-container { pointer-events: none !important; }
+  @keyframes ho-wait-fade { to { opacity: 0.15; } }
   ```
 
 ## 4. Interwiki (`<iframe>`) Styling
