@@ -1413,6 +1413,22 @@ div#license-area a {
     color: var(--ho-ink) !important;
 }
 
+.owindow.owait,
+.owindow.osuccess {
+    width: auto !important;
+    min-width: 15rem;
+    max-width: min(26rem, 90vw) !important;
+    padding: 0.9rem 1.25rem !important;
+}
+
+.owindow.owait .content {
+    background-color: transparent !important;
+    color: var(--ho-ink) !important;
+    text-align: center;
+    margin: 0.2rem 0 !important;
+    padding: 0 2.5rem 1.6rem 2.5rem !important;
+}
+
 .owindow table.table td,
 .owindow table.table th,
 .owindow table.table td.active {
@@ -1421,15 +1437,13 @@ div#license-area a {
     border-color: var(--ho-line) !important;
 }
 
-body[class="wait"] #odialog-shader-iframe,
-body[class="wait"] #odialog-shader {
+body.wait #odialog-shader-iframe,
+body.wait #odialog-shader {
     pointer-events: none !important;
-    opacity: 0.25 !important;
+    opacity: 0.22 !important;
 }
 
-body[class="wait"] #odialog-container,
-body[class="wait"] #odialog-container * {
-    position: fixed !important;
+body.wait #odialog-container {
     pointer-events: none !important;
 }
 

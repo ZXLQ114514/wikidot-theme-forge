@@ -239,6 +239,8 @@ def audit(css: str, wikidot_src: str | None = None) -> tuple[list[str], list[str
             if jsid in sel and ":not(" not in sel:
                 if re.search(r"display\s*:\s*(block|grid|flex)\s*!important", body, re.I):
                     errors.append(f"Selector '{sel.strip()}' forces display on JS-controlled {jsid}; use :not([style*=\"none\"]) or style children only.")
+        if "#odialog-container *" in sel and re.search(r"position\s*:\s*fixed", body, re.I):
+            errors.append(f"Selector '{sel.strip()}' applies position: fixed to #odialog-container *; this collapses .owindow.owait ('Saving page...') into a hairline and hides its background.")
 
     # 3. Stacking context check: #login-status > #top-bar, and #odialog-container/#odialog-shader >= all header/sidebar layers
     login_z, topbar_z, header_z, dialog_z, shader_z = None, None, None, None, None
