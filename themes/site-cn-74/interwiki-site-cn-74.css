@@ -1,0 +1,51 @@
+/* Interwiki Sidebar Frame Stylesheet for Site-CN-74 */
+#interwiki body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-family: "Sarasa Gothic SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+#interwiki div.side-block {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1rem;
+    background-color: #fffdf9 !important;
+    color: #1f2937;
+    border: 1px solid #d4cec0;
+    border-top: 3px solid #18649e;
+    border-radius: 8px;
+}
+
+#interwiki .side-block .heading {
+    margin: 0 0 0.5rem;
+    padding: 0 0 0.35rem;
+    border-bottom: 1px solid #d4cec0;
+}
+
+#interwiki .side-block .heading p {
+    margin: 0;
+    font-family: "Noto Serif CJK", "Source Han Serif SC", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #96322f;
+}
+
+#interwiki .side-block .menu-item {
+    display: inline-block;
+    margin: 0.2rem 0.45rem 0.2rem 0;
+    font-size: 0.88rem;
+}
+
+#interwiki .side-block .menu-item img.image {
+    display: none;
+}
+
+#interwiki .side-block .menu-item a {
+    color: #374151;
+    text-decoration: none;
+}
+
+#interwiki .side-block .menu-item a:hover {
+    color: #18649e;
+    text-decoration: underline;
+}

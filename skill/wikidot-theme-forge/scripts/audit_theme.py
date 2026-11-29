@@ -218,9 +218,12 @@ def audit(css: str, wikidot_src: str | None = None) -> tuple[list[str], list[str
     warns: list[str] = []
     infos: list[str] = []
 
-    # 1. Comment balance
+    # 1. Comment balance & nested comment inside /* {$opt}/ ... */ toggle blocks
     if css.count("/*") != css.count("*/"):
         errors.append(f"Unbalanced CSS comments: {css.count('/*')} '/*' vs {css.count('*/')} '*/'.")
+    for tm in re.finditer(r"/\*\s*\{\$([A-Za-z0-9_-]+)\}/([\s\S]*?)/\{\$\1\}\s*\*/", css):
+        if "/*" in tm.group(2) or "*/" in tm.group(2):
+            errors.append(f"Toggle block '/* {{${tm.group(1)}}}/' contains an inner CSS comment (/* */ does not nest and silently activates the block!).")
 
     clean = strip_css_comments(css)
     vars_map = extract_css_vars(css)

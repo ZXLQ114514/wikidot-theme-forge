@@ -57,6 +57,7 @@ body#html-body
      /{$opt} */
      [[/module]]
      ```
+     *Critical*: CSS comments do NOT nest—never place any `/* ... */` comment inside a `/* {$opt}/ ... /{$opt} */` block, or the first `*/` will silently terminate the guard and activate the optional block unconditionally!
    - **`iftags` toggle (`|opt=a`)**: `[[ift{$opt}gs -版式]] ... [[/ift{$opt}gs]]` (fires when `opt=a` and page lacks tag `版式`; use an unused tag like `-theme-override` if you want it active everywhere!).
    - **Wikidot comment toggle (`|opt=--`)**: `[!-- {$opt}] ... [!{$opt} --]`.
    - **NEVER end an `[[include]]` parameter value with `]]`**, because Wikidot mistakes `]]` for closing `[[include ...]]`! (Add a trailing space or restructure).
@@ -75,6 +76,7 @@ body#html-body
    - **Ordered Lists after Normalize**: Restore `ol li { list-style-type: decimal; }`.
    - **Hide Underscore Tags**: `.page-tags a[href^='/system:page-tags/tag/_'] { display: none; }`.
    - **Float Clear**: After floating `.scp-image-block`, authors use `~~~~`; in CSS ensure container overflow/margins behave cleanly and disable float on narrow mobile (`< 600px`) so text isn't crushed into a 2-char column!
+   - **MathJax & Mobile Overflow**: Give `.math-equation { max-width: 100%; overflow-x: auto; overflow-y: hidden; }` so long LaTeX equations scroll locally instead of widening mobile viewports. Also target `#login-status > *:not(#account-options)` for header ink so unread PM counters `(1)` stay readable on dark headers.
    - **SSL Warning Banner**: `div#extrac-div-3 + div[style*="color: #A00"]` (note Wikidot's typo `extrac-div-3`).
 
 ## 3. Action-Area, Modals & JS Safety Rules

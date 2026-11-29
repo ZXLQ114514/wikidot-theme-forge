@@ -21,11 +21,18 @@ wikidot-theme-forge/
 │       └── templates/
 │           └── showcase-template.wikidot
 └── themes/
-    └── hydrogen-orbit/               # 使用本 Skill 锻造与验证的示例版式「氢轨道 · Hydrogen Orbit」
-        ├── hydrogen-orbit.css        # 完整可读版样式表
-        ├── hydrogen-orbit.min.css    # 压缩版样式表（audit_theme.py 单遍安全压缩）
-        ├── hydrogen-orbit-night.css  # Deep Orbital 暗色模式覆盖层
-        └── pseudo-hydrogen-orbit.wikidot # 单页自包含 Wikidot 版式源码
+    ├── hydrogen-orbit/               # 示例版式一：「氢轨道 · Hydrogen Orbit」
+    │   ├── hydrogen-orbit.css        # 完整可读版样式表
+    │   ├── hydrogen-orbit.min.css    # 压缩版样式表（audit_theme.py 单遍安全压缩）
+    │   ├── hydrogen-orbit-night.css  # Deep Orbital 暗色模式覆盖层
+    │   └── pseudo-hydrogen-orbit.wikidot # 单页自包含 Wikidot 版式源码
+    └── site-cn-74/                   # 示例版式二：「Site-CN-74 · 晴晨校舍」
+        ├── site-cn-74.css            # 完整可读版样式表（Morning Bell 亮色基底）
+        ├── site-cn-74.min.css        # 压缩版样式表
+        ├── site-cn-74-night.css      # Coastal Nightwatch 暗色覆盖层
+        ├── interwiki-site-cn-74.css  # 跨维基侧栏样式
+        ├── theme-site-cn-74.wikidot  # SCP-CN / 沙盒站单页自包含版式源码
+        └── pseudo-site-cn-74.wikidot # OZone pseudo: 分类展示页源码
 ```
 
 ## 快速安装 Skill / Install the OpenCode Skill
@@ -74,6 +81,20 @@ python skill/wikidot-theme-forge/scripts/audit_theme.py --extract-css themes/hyd
 [[include comp:clear]]
 [[module CSS]]
 @import url("https://cdn.jsdelivr.net/gh/ZXLQ114514/wikidot-theme-forge@main/themes/hydrogen-orbit/hydrogen-orbit.min.css");
+[[/module]]
+```
+
+## 示例版式二：Site-CN-74 · 晴晨校舍（Dawn Campus 74）
+
+结合 Site-CN-74（广东省观测与教育综合性设施 / 兆勋希望小学与福利院 / 琳昭雪博士与 `Gento.aic`）设定与既有站标视觉设计的专用版式：
+
+- **在线预览 / Live Showcase**：[`https://oxygennine.wikidot.com/pseudo:site-cn-74`](https://oxygennine.wikidot.com/pseudo:site-cn-74)
+- **在 OZone 站引用**：`[[include :oxygennine:pseudo:site-cn-74]]`（传参 `|night=*` 可开启「观测夜哨」暗色模式）
+- **在 SCP-CN / 中文沙盒站通过 jsDelivr 引用**：
+
+```wikidot
+[[module CSS]]
+@import url("https://cdn.jsdelivr.net/gh/ZXLQ114514/wikidot-theme-forge@main/themes/site-cn-74/site-cn-74.min.css");
 [[/module]]
 ```
 

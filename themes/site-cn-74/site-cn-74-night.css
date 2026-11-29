@@ -1,0 +1,36 @@
+:root {
+    --c74-canvas: #0e1520;
+    --c74-paper: #151f2e;
+    --c74-surface: #1c293c;
+    --c74-surface-alt: #213248;
+    --c74-line: #2d405b;
+    --c74-line-strong: #476287;
+
+    --c74-ink: #e7eef7;
+    --c74-ink-soft: #ccd8e8;
+    --c74-ink-muted: #9eb0c7;
+
+    --c74-sky: #6ec1f4;
+    --c74-sky-hover: #96d4f9;
+    --c74-brick: #e47c75;
+    --c74-brick-soft: #f09791;
+    --c74-dawn: #fbbf24;
+    --c74-gento: #5dd3b4;
+    --c74-danger: #f87171;
+    --c74-on-accent: #0e1520;
+
+    --c74-topbar-bg: rgba(21, 31, 46, 0.92);
+    --c74-topbar-ink: #e7eef7;
+}
+
+.cn74-letter {
+    background-color: #192434;
+    background-image:
+        linear-gradient(to right, transparent 1.6rem, rgba(228, 124, 117, 0.35) 1.6rem, rgba(228, 124, 117, 0.35) 1.7rem, transparent 1.7rem),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 1.85rem, rgba(110, 193, 244, 0.12) 1.85rem, rgba(110, 193, 244, 0.12) calc(1.85rem + 1px));
+    color: #e7eef7;
+}
+
+div.code .hl-main {
+    filter: invert(0.92) hue-rotate(180deg);
+}
